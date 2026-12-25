@@ -6,6 +6,8 @@
 >
 > An attrition risk score fitted on half the data and tested on the other half, converted into nine factors a manager can score by hand, so the output is a conversation list rather than a probability.
 
+> **Data: public, and a demonstration sample.** IBM's HR Analytics Employee Attrition dataset, 1,470 records, published by IBM for analytics practice. It is not a real company's workforce, and nothing here is a claim about any employer's people.
+
 ![Attrition rate by risk band](retention-bands.png)
 
 ## The problem
@@ -14,20 +16,20 @@ Most attrition models are built and reported on the same rows. The score looks e
 
 ## What I did
 
-- Split 1,470 records into two halves at random with a fixed seed. Every weight is fitted on the first half only.
+- Split 1,470 records with `numpy.random.default_rng(7).permutation(1470)`: first 735 rows train, last 735 test, not stratified. Every weight is fitted on the training half only.
 - Fitted a logistic regression on eleven yes/no factors, so each weight is the effect of that factor with the others held constant.
-- Scored the second half and measured the area under the ROC curve there: 0.84.
+- Scored the held-out half, measured AUC there (0.84), and built the bands there too, so no figure mixes the two halves.
 - Converted the weights to integer points, 0 to 52, so a manager can score a person on paper.
 
 ## Results
 
-| Risk band (points) | Records | Attrition rate |
+| Risk band (points) | Records (held-out) | Attrition rate |
 | --- | --- | --- |
-| 0 | 71 | 4.2% |
-| 1-14 | 831 | 5.7% |
-| 15-24 | 436 | 22.5% |
-| 25-34 | 121 | 65.3% |
-| 35+ | 11 | 90.9% |
+| 0 | 35 | 2.9% |
+| 1-14 | 414 | 5.1% |
+| 15-24 | 217 | 22.6% |
+| 25-34 | 65 | 69.2% |
+| 35-52 | 4 | 100% |
 
 | Factor | Points | Left when true | Left when false |
 | --- | --- | --- | --- |
