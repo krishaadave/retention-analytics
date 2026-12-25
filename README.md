@@ -62,7 +62,7 @@ class D,G,H out
 | File | What it is |
 | --- | --- |
 | `retention-risk-analysis.pdf` | Method, factor table with points and raw rates, validation, band table |
-| `charts/retention-bands.png` | Attrition by risk band |
+| `retention-bands.png` | Attrition by risk band |
 
 ## Limitations
 
